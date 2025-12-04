@@ -1,0 +1,37 @@
+name: Generate MP3 from JSONL
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  generate_mp3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+
+      - name: Run generator
+        run: |
+          python generate_mp3_from_jsonl.py -i text_convert_mp3.jsonl -o output_mp3
+
+      - name: List output
+        run: |
+          ls -la output_mp3 || true
+
+      - name: Upload MP3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: output-mp3
+          path: output_mp3
