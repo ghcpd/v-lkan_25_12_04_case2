@@ -1,0 +1,93 @@
+keykaren: Convert each line in the JSONL file into two MP3 audio files by generating speech for the human text and the GPT text, and save all MP3 files into a folder with filenames like human_<id>.mp3 and gpt_<id>.mp3.
+
+GitHub Copilot: Created 4 todos
+
+Starting: *Inspect JSONL structure* (1/4)
+
+Read [](file:///d%3A/Downloads/2/raptor-secondary/v-lkan_25_12_04_case2/text_convert_mp3.jsonl)
+
+Completed: *Inspect JSONL structure* (1/4)
+
+Starting: *Implement TTS conversion script* (2/4)
+
+Created [](file:///d%3A/Downloads/2/raptor-secondary/v-lkan_25_12_04_case2/convert_jsonl_to_mp3.py)
+
+Read [](file:///d%3A/Downloads/2/raptor-secondary/v-lkan_25_12_04_case2)
+
+Created [](file:///d%3A/Downloads/2/raptor-secondary/v-lkan_25_12_04_case2/requirements.txt)
+
+Completed: *Implement TTS conversion script* (2/4)
+
+Starting: *Run conversion and verify outputs* (3/4)
+
+Ran terminal command: cd /d d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2 & python -m pip install -r requirements.txt
+
+Made changes.
+
+keykaren: "D:\package\venv310\Scripts\python.exe"
+
+GitHub Copilot: Created 4 todos
+
+Ran terminal command: cd /d d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2 & "D:\package\venv310\Scripts\python.exe" -m pip install -r requirements.txt
+
+Ran terminal command: cd /d d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2; "D:\package\venv310\Scripts\python.exe" -m pip install -r requirements.txt
+
+Ran terminal command: cd /d d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2; & "D:\package\venv310\Scripts\python.exe" -m pip install -r requirements.txt
+
+Ran terminal command: & "D:\package\venv310\Scripts\python.exe" -m pip install -r "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\requirements.txt"
+
+Ran terminal command: & "D:\package\venv310\Scripts\python.exe" "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\convert_jsonl_to_mp3.py" --input "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\text_convert_mp3.jsonl" --output-dir "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\audio_output"
+
+Ran terminal command: Get-ChildItem "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\audio_output" | Select-Object Name,Length
+
+Ran terminal command: & "D:\package\venv310\Scripts\python.exe" -m compileall "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\convert_jsonl_to_mp3.py"
+
+Completed: *Run conversion and verify outputs* (3/4)
+
+## ✅ Actions taken
+- Added `convert_jsonl_to_mp3.py` to read text_convert_mp3.jsonl, extract human/GPT utterances, and generate MP3s via gTTS.
+- Added `requirements.txt` (`gtts>=2.4.0`).
+- Installed dependencies and ran the converter with python.exe.
+- Generated MP3s into `audio_output/`.
+
+---
+
+## 📁 Files changed
+| File | Purpose |
+| --- | --- |
+| `convert_jsonl_to_mp3.py` | JSONL → MP3 converter (human_/gpt_ prefix) |
+| `requirements.txt` | gTTS dependency |
+
+---
+
+## 🔊 Output files
+Location: `audio_output/`
+
+| File | Size (bytes) |
+| --- | ---:|
+| `human_1.mp3` | 18624 |
+| `gpt_1.mp3` | 9216 |
+| `human_2.mp3` | 14400 |
+| `gpt_2.mp3` | 23616 |
+| `human_3.mp3` | 21696 |
+| `gpt_3.mp3` | 17280 |
+
+---
+
+## ▶️ How to run (Windows, specified interpreter)
+```cmd
+"D:\package\venv310\Scripts\python.exe" -m pip install -r "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\requirements.txt"
+"D:\package\venv310\Scripts\python.exe" "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\convert_jsonl_to_mp3.py" --input "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\text_convert_mp3.jsonl" --output-dir "d:\Downloads\2\raptor-secondary\v-lkan_25_12_04_case2\audio_output"
+```
+
+---
+
+## 🔧 Validation
+- `python -m compileall convert_jsonl_to_mp3.py` (with python.exe) — **pass**.
+- Converter executed successfully; all MP3 files generated.
+
+---
+
+## 📝 Notes
+- gTTS requires internet access.
+- Script skips empty texts and supports `--lang`, `--slow`, and re-generation via `--no-skip-existing`.
